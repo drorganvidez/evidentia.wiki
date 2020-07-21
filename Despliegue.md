@@ -8,8 +8,33 @@ Laravel proporciona una máquina virtual llamada **Homestead**. Para ello, es ne
 
 # 2. Descarga de Laravel Homestead
 `vagrant box add laravel/homestead`  
-`git clone https://github.com/laravel/homestead.git Homestead`
+`git clone https://github.com/laravel/homestead.git Homestead`  
+`cd Homestead`
 
 # 3. Configuración de Laravel Homestead
-Crear archivo `Homestead.yaml` en la carpeta descargada mediante el comando anterior con la siguiente información:
+Crear archivo `Homestead.yaml` en la carpeta `Homestead` creada mediante el comando anterior con la siguiente información:
+```
+---
+ip: "192.168.10.10"
+memory: 2048
+cpus: 2
+provider: virtualbox
+
+authorize: ~/.ssh/id_rsa.pub
+
+keys:
+    - ~/.ssh/id_rsa
+
+folders:
+    - map: **RUTA_PROYECTO_EVIDENTIA_CLONADO**
+      to: /home/vagrant/laravel
+
+sites:
+    - map: evidentia.test
+      to: /home/vagrant/laravel/public
+
+databases:
+    - homestead
+```
+Importante: cambiar **RUTA_PROYECTO_EVIDENTIA_CLONADO** por la ruta correcta donde clonaste el repositorio de Evidentia.
 
