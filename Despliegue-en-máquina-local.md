@@ -1,7 +1,11 @@
 # 0. Software necesario
-Laravel proporciona una máquina virtual llamada **Homestead**. Para ello, es necesario tener el siguiente software instalado en la máquina donde se quiera desplegar Evidentia.
+Laravel proporciona una máquina virtual llamada **Homestead**. Para ello, es necesario tener el siguiente software instalado en la máquina donde se quiera desplegar Evidentia:
 * [Descargar VirtualBox](https://www.virtualbox.org/wiki/Downloads)
-* [Descargar Vagrant](https://www.vagrantup.com/downloads.html)
+* [Descargar Vagrant](https://www.vagrantup.com/downloads.html).
+* [Descargar Git (para Windows)](https://git-scm.com/download/win)
+* [Descargar Git (para Mac)](https://sourceforge.net/projects/git-osx-installer/files/git-2.6.3-intel-universal-mavericks.dmg/download?use_mirror=autoselect)  
+
+Nota: es necesario reiniciar después de instalar Vagrant.
 
 # 1. Clonar repositorio de Evidentia
 `git clone https://github.com/drorganvidez/evidentia.git evidentia`
