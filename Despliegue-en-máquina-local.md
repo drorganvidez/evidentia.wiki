@@ -69,16 +69,16 @@ Desde la carpeta `Homestead`, hacemos `vagrant ssh`.
 **Una vez dentro de la MV de Homestead**, hacemos  
 `cd laravel`  
 ## 7.1 Migración y seeder general
-`php artisan migrate:fresh --seed`
+`php artisan evidentia:start`
 ## 7.2 Migración y seeder para una instancia en concreto
-Ya que Evidentia soporta varias instancias de la misma app, es más rápido crear una instancia de desarrollo y saltar el paso del formulario en la administración. Para más facilidad, se proporciona un comando personalizado que hace esta tarea:    
+Ya que Evidentia soporta varias instancias de la misma app, es más rápido crear una instancia de desarrollo y saltar el paso del formulario en la administración.      
 
-`php artisan createdefaultinstance`     
+`php artisan evidentia:createinstance`     
 
 Esto creará las tablas y las populará para una instancia en concreto. 
 Si, por lo que sea, en el desarrollo o testeo se decidiera crear nuevas tablas (migraciones), basta con ejecutar el siguiente comando:  
 
-`php artisan reloaddefaultinstance`
+`php artisan evidentia:reloadinstance`
 ### 7.2.1 Usuarios por defecto
 Por defecto, las cuentas que se crean en la instancia por defecto son:
 ```
