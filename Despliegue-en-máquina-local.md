@@ -56,22 +56,31 @@ Es posible hacer uso de los host virtuales para el acceso rápido a la aplicaci�
 6. Elija Archivo > Guardar (File > Save) para guardar sus cambios.
 
 ## 5.2 Configuración de host en Mac y Linux
-`sudo nano /etc/hosts`
-Añadir la siguiente línea
-`192.168.10.10  evidentia.test`
+`sudo nano /etc/hosts`      
+Añadir la siguiente línea  
+`192.168.10.10  evidentia.test`    
 Guardar archivo con `Ctrl + O` y cerrar con `Ctrl + X`
 
 # 6. Acceder a Laravel Homestead
-Es de suma utilidad poder acceder mediante terminal a la máquina virtual para hacer uso de los comandos propios de Laravel. No en vano, no deja de ser un Ubuntu virtualizado, con la ventaja de poder trabajar desde tu máquina local y no depender de la virtualización de un escritorio consumiendo recursos gráficos. Desde la carpeta `Homestead`, hacemos `vagrant ssh`
+Es de suma utilidad poder acceder mediante terminal a la máquina virtual para hacer uso de los comandos propios de Laravel. No en vano, no deja de ser un Ubuntu virtualizado, con la ventaja de poder trabajar desde tu máquina local y no depender de la virtualización de un escritorio consumiendo recursos gráficos.  
+Desde la carpeta `Homestead`, hacemos `vagrant ssh`.
 
 # 7. Crear y poblar la base de datos
 **Una vez dentro de la MV de Homestead**, hacemos  
 `cd laravel`  
-`php artisan migrate --path database/migrations/develop`  
-`php artisan db:seed --class=DevelopSeeder`  
+## 7.1 Migración y seeder general
+`php artisan migrate:fresh --seed`
+## 7.2 Migración y seeder para una instancia en concreto
+Ya que Evidentia soporta varias instancias de la misma app, es más rápido crear una instancia de desarrollo y saltar el paso del formulario en la administración. Para más facilidad, se proporciona un comando personalizado que hace esta tarea:    
+
+`php artisan createdefaultinstance`     
+
 Esto creará las tablas y las populará para una instancia en concreto. 
-## 7.1 Usuarios por defecto
-Por defecto, las cuentas que se crean para su posterior testeo son:
+Si, por lo que sea, en el desarrollo o testeo se decidiera crear nuevas tablas (migraciones), basta con ejecutar el siguiente comando:  
+
+`php artisan reloaddefaultinstance`
+### 7.2.1 Usuarios por defecto
+Por defecto, las cuentas que se crean en la instancia por defecto son:
 ```
 ESTUDIANTES
 Usuario: alumno1
@@ -119,17 +128,46 @@ ADMINISTRADOR DE INSTANCIAS
 Usuario: admin@admin.com
 Pass: admin
 ```
-# 8. Comprobar que todo ha ido bien
+# 8. Instalación de dependencias y variables de entorno
+Por desgracia, la clonación del repositorio no basta para que funcione, puesto que Evidentia hace uso de un gran número de librerías PHP y estas nunca se incluyen en Git.   
+ 
+
+## 8.1 Instalación de dependencias
+**Una vez dentro de la MV de Homestead**, hacemos     
+`cd laravel`  
+`composer install`
+## 8.2 Archivos de entorno
+Es necesario proporcionar un archivo `.env` de configuración básica. Por suerte, Laravel trae uno de ejemplo.    
+**Una vez dentro de la MV de Homestead**, hacemos     
+`cd laravel`  
+`mv .env.example .env`
+
+Ahora es necesario generar una `key` que proporcionará seguridad y robustez a la app.  
+`php artisan key:generate` 
+
+Por último, las líneas 9 a 14 del fichero `.env` deben ser sustituidas por las siguientes:
+```
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=33060
+DB_DATABASE=homestead
+DB_USERNAME=homestead
+DB_PASSWORD=secret
+DB_CHARSET=utf8
+DB_COLLATION=utf8_unicode_ci
+```
+
+# 9. Comprobar que todo ha ido bien
 Desde el navegador, acceder a la dirección `http://evidentia.test`
 
-# 9. Consideraciones varias
-## 9.1 Cambiar configuración en la máquina de Vagrant
+# 10. Consideraciones varias
+## 10.1 Cambiar configuración en la máquina de Vagrant
 Cualquier configuración que se haga en el archivo `Homestead.yaml` debe ir seguido de `vagrant reload --provision`
-## 9.2 Salir de Vagrant
+## 10.2 Salir de Vagrant
 `exit`
-## 9.3 Parar Vagrant
+## 10.3 Parar Vagrant
 `vagrant halt`
-## 9.4 Acceder a la base de datos mediante MySQL Workbench u otro gestor de BBDD
+## 10.4 Acceder a la base de datos mediante MySQL Workbench u otro gestor de BBDD
 Los datos de acceso son los siguientes:
 ```
 host: localhost
