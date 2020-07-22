@@ -4,7 +4,7 @@ Laravel proporciona una máquina virtual llamada **Homestead**. Para ello, es ne
 * [Descargar Vagrant](https://www.vagrantup.com/downloads.html)
 
 # 1. Clonar repositorio de Evidentia
-`git clone https://github.com/drorganvidez/evidencia.git evidentia`
+`git clone https://github.com/drorganvidez/evidentia.git evidentia`
 
 # 2. Descarga de Laravel Homestead
 `vagrant box add laravel/homestead`  
