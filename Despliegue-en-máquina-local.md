@@ -24,11 +24,6 @@ memory: 2048
 cpus: 2
 provider: virtualbox
 
-authorize: ~/.ssh/id_rsa.pub
-
-keys:
-    - ~/.ssh/id_rsa
-
 folders:
     - map: RUTA_PROYECTO_EVIDENTIA_CLONADO
       to: /home/vagrant/laravel
