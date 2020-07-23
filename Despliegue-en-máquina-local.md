@@ -1,7 +1,7 @@
 # 0. Software necesario
 Laravel proporciona una máquina virtual llamada **Homestead**. Para ello, es necesario tener el siguiente software instalado en la máquina donde se quiera desplegar Evidentia:
 * [Descargar VirtualBox](https://www.virtualbox.org/wiki/Downloads)
-* [Descargar Vagrant](https://www.vagrantup.com/downloads.html).
+* [Descargar Vagrant](https://www.vagrantup.com/downloads.html)
 * [Descargar Git (para Windows)](https://git-scm.com/download/win)
 * [Descargar Git (para Mac)](https://sourceforge.net/projects/git-osx-installer/files/git-2.6.3-intel-universal-mavericks.dmg/download?use_mirror=autoselect)  
 
@@ -95,12 +95,12 @@ El siguiente comando inicializará la configuración de la base de datos. Si ya 
 
 `php artisan evidentia:start`
 
-## 8.2 Migración y seeder para una instancia en concreto
-Ya que Evidentia soporta varias instancias de la misma app, es más rápido crear una instancia de desarrollo y saltar el paso del formulario en la administración.      
+## 8.2 Migración y seeder para una instancia por defecto
+Ya que Evidentia soporta varias instancias de la misma app, es más rápido crear una instancia de desarrollo y saltar el paso del formulario en la administración. Además, esto creará usuarios de ejemplo:  
 
 `php artisan evidentia:createinstance`     
 
-Esto creará las tablas y las populará para una instancia en concreto.  
+Esto creará las tablas y las populará para una instancia en concreto, _Curso 2020/21_  
 
 Si, por lo que sea, en el desarrollo o testeo se decidiera crear nuevas tablas (migraciones), basta con ejecutar el siguiente comando:  
 
