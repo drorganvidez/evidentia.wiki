@@ -11,11 +11,18 @@ Nota: es necesario reiniciar después de instalar Vagrant.
 `git clone https://github.com/drorganvidez/evidentia.git evidentia`
 
 # 2. Descarga de Laravel Homestead
+Vagrant ya tiene configurada su propia máquina virtual (box), la podemos descargar de su repositorio oficial:  
+
 `vagrant box add laravel/homestead`  
-`git clone https://github.com/laravel/homestead.git Homestead`  
-`cd Homestead`
+
+Este proceso demora unos minutos, dependiendo de la conexión a internet. Debemos elegir la opción 3, Virtualbox  
 
 # 3. Configuración de Laravel Homestead
+Para facilitar la tarea de la configuración de la máquina virtual, Laravel nos proporciona un repositorio con los archivos necesarios:  
+
+`git clone https://github.com/laravel/homestead.git Homestead`  
+`cd Homestead`  
+
 Crear archivo `Homestead.yaml` en la carpeta `Homestead` creada mediante el comando anterior con la siguiente información:
 ```
 ---
@@ -35,14 +42,18 @@ sites:
 databases:
     - homestead
 ```
-Importante: cambiar **RUTA_PROYECTO_EVIDENTIA_CLONADO** por la ruta correcta donde clonaste el repositorio de Evidentia.
+**Importante**: cambiar **RUTA_PROYECTO_EVIDENTIA_CLONADO** por la ruta correcta donde clonaste el repositorio de Evidentia.  
+**Sugerencia**: si la ruta contiene espacios en blanco, se aconseja el entrecomillado " " o puede que Vagrant arroje algún error.
 
 # 4. Puesta en marcha de Vagrant
-Desde la carpeta `Homestead`, hacemos:
-`vagrant up`
-Esto leerá el archivo de configuración `Homestead.yaml` y creará una MV con dicha configuración. Suele tardar unos minutos la primera vez.
+Desde la carpeta `Homestead`, hacemos:  
 
-# 5. Configuración de host virtuales
+`vagrant up`  
+
+Esto leerá el archivo de configuración `Homestead.yaml` y creará una MV con dicha configuración.  
+**Se demora bastante la primera vez.**
+
+# 5. Configuración de host virtuales (opcional)
 Es posible hacer uso de los host virtuales para el acceso rápido a la aplicación a través del navegador.
 ## 5.1 Configuración de host en Windows
 1. Presione la tecla Windows.
@@ -62,23 +73,53 @@ Guardar archivo con `Ctrl + O` y cerrar con `Ctrl + X`
 
 # 6. Acceder a Laravel Homestead
 Es de suma utilidad poder acceder mediante terminal a la máquina virtual para hacer uso de los comandos propios de Laravel. No en vano, no deja de ser un Ubuntu virtualizado, con la ventaja de poder trabajar desde tu máquina local y no depender de la virtualización de un escritorio consumiendo recursos gráficos.  
+
 Desde la carpeta `Homestead`, hacemos `vagrant ssh`.
 
-# 7. Crear y poblar la base de datos
+# 7. Instalación de dependencias y variables de entorno
+Por desgracia, la clonación del repositorio no basta para que funcione, puesto que Evidentia hace uso de un gran número de librerías PHP y estas nunca se incluyen en Git.   
+
+## 7.1 Instalación de dependencias
+**Una vez dentro de la MV de Homestead**, hacemos     
+`cd laravel`  
+`composer install`
+## 7.2 Archivos de entorno
+Es necesario proporcionar un archivo `.env` de configuración básica. Por suerte, Laravel trae uno de ejemplo.    
+**Una vez dentro de la MV de Homestead**, hacemos     
+`cd laravel`  
+`mv .env.example .env`
+
+Ahora es necesario generar una `key` que proporcionará seguridad y robustez a la app.  
+`php artisan key:generate` 
+
+Por último, las líneas 9 a 14 del fichero `.env` deben ser sustituidas por las siguientes:
+```
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=33060
+DB_DATABASE=homestead
+DB_USERNAME=homestead
+DB_PASSWORD=secret
+DB_CHARSET=utf8
+DB_COLLATION=utf8_unicode_ci
+```
+
+# 8. Crear y poblar la base de datos
 **Una vez dentro de la MV de Homestead**, hacemos  
 `cd laravel`  
-## 7.1 Migración y seeder general
+## 8.1 Migración y seeder general
 `php artisan evidentia:start`
-## 7.2 Migración y seeder para una instancia en concreto
+## 8.2 Migración y seeder para una instancia en concreto
 Ya que Evidentia soporta varias instancias de la misma app, es más rápido crear una instancia de desarrollo y saltar el paso del formulario en la administración.      
 
 `php artisan evidentia:createinstance`     
 
-Esto creará las tablas y las populará para una instancia en concreto. 
+Esto creará las tablas y las populará para una instancia en concreto.  
+
 Si, por lo que sea, en el desarrollo o testeo se decidiera crear nuevas tablas (migraciones), basta con ejecutar el siguiente comando:  
 
 `php artisan evidentia:reloadinstance`
-### 7.2.1 Usuarios por defecto
+### 8.2.1 Usuarios por defecto
 Por defecto, las cuentas que se crean en la instancia por defecto son:
 ```
 ESTUDIANTES
@@ -127,37 +168,11 @@ ADMINISTRADOR DE INSTANCIAS
 Usuario: admin@admin.com
 Pass: admin
 ```
-# 8. Instalación de dependencias y variables de entorno
-Por desgracia, la clonación del repositorio no basta para que funcione, puesto que Evidentia hace uso de un gran número de librerías PHP y estas nunca se incluyen en Git.   
- 
-
-## 8.1 Instalación de dependencias
-**Una vez dentro de la MV de Homestead**, hacemos     
-`cd laravel`  
-`composer install`
-## 8.2 Archivos de entorno
-Es necesario proporcionar un archivo `.env` de configuración básica. Por suerte, Laravel trae uno de ejemplo.    
-**Una vez dentro de la MV de Homestead**, hacemos     
-`cd laravel`  
-`mv .env.example .env`
-
-Ahora es necesario generar una `key` que proporcionará seguridad y robustez a la app.  
-`php artisan key:generate` 
-
-Por último, las líneas 9 a 14 del fichero `.env` deben ser sustituidas por las siguientes:
-```
-DB_CONNECTION=mysql
-DB_HOST=localhost
-DB_PORT=33060
-DB_DATABASE=homestead
-DB_USERNAME=homestead
-DB_PASSWORD=secret
-DB_CHARSET=utf8
-DB_COLLATION=utf8_unicode_ci
-```
 
 # 9. Comprobar que todo ha ido bien
-Desde el navegador, acceder a la dirección `http://evidentia.test`
+Desde el navegador, acceder a la dirección `http://evidentia.test`  
+
+Nota: si no realizamos el paso 5, la dirección es `http://192.168.10.10`
 
 # 10. Consideraciones varias
 ## 10.1 Cambiar configuración en la máquina de Vagrant
