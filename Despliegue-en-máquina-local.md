@@ -76,39 +76,24 @@ Es de suma utilidad poder acceder mediante terminal a la máquina virtual para h
 
 Desde la carpeta `Homestead`, hacemos `vagrant ssh`.
 
-# 7. Instalación de dependencias y variables de entorno
-Por desgracia, la clonación del repositorio no basta para que funcione, puesto que Evidentia hace uso de un gran número de librerías PHP y estas nunca se incluyen en Git.   
+# 7. Instalación de dependencias
+Por desgracia, la clonación del repositorio no basta para que funcione, puesto que Evidentia hace uso de un gran número de librerías PHP y estas nunca se incluyen en Git.  
 
-## 7.1 Instalación de dependencias
 **Una vez dentro de la MV de Homestead**, hacemos     
-`cd laravel`  
-`composer install`
-## 7.2 Archivos de entorno
-Es necesario proporcionar un archivo `.env` de configuración básica. Por suerte, Laravel trae uno de ejemplo.    
-**Una vez dentro de la MV de Homestead**, hacemos     
-`cd laravel`  
-`mv .env.example .env`
 
-Ahora es necesario generar una `key` que proporcionará seguridad y robustez a la app.  
-`php artisan key:generate` 
+`cd laravel`  
+`composer install`  
 
-Por último, las líneas 9 a 14 del fichero `.env` deben ser sustituidas por las siguientes:
-```
-DB_CONNECTION=mysql
-DB_HOST=localhost
-DB_PORT=33060
-DB_DATABASE=homestead
-DB_USERNAME=homestead
-DB_PASSWORD=secret
-DB_CHARSET=utf8
-DB_COLLATION=utf8_unicode_ci
-```
+Este proceso demora unos minutos, dependiendo de la conexión a internet.
 
 # 8. Crear y poblar la base de datos
 **Una vez dentro de la MV de Homestead**, hacemos  
 `cd laravel`  
 ## 8.1 Migración y seeder general
+El siguiente comando inicializará la configuración de la base de datos. Si ya se hubiera trabajado anteriormente con la app, **borrará todas las instancias y comenzará de 0.**  
+
 `php artisan evidentia:start`
+
 ## 8.2 Migración y seeder para una instancia en concreto
 Ya que Evidentia soporta varias instancias de la misma app, es más rápido crear una instancia de desarrollo y saltar el paso del formulario en la administración.      
 
