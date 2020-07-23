@@ -88,6 +88,7 @@ Este proceso demora unos minutos, dependiendo de la conexión a internet.
 
 # 8. Crear y poblar la base de datos
 **Una vez dentro de la MV de Homestead**, hacemos  
+
 `cd laravel`  
 ## 8.1 Migración y seeder general
 El siguiente comando inicializará la configuración de la base de datos. Si ya se hubiera trabajado anteriormente con la app, **borrará todas las instancias y comenzará de 0.**  
