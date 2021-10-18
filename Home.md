@@ -4,3 +4,5 @@ Se ofrecen dos opciones para el despliegue en local y poder trabajar en el desar
 
 - Desplegar con Vagrant
 - Desplegar con Docker
+
+Es importante **no mezclar** los dos tipos de despliegues por conflictos entre puertos, sockets, etc.
