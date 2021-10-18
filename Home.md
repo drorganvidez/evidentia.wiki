@@ -6,3 +6,5 @@ Se ofrecen dos opciones para el despliegue en local y poder trabajar en el desar
 - Desplegar con Docker
 
 Es importante **no mezclar** los dos tipos de despliegues por conflictos entre puertos, sockets, etc.
+
+Se puede acceder a una versión desplegada en [evidentia.cloud](https://www.evidentia.cloud)
